@@ -17,6 +17,8 @@ Assess relative disclosure patterns across five registry years and identify two 
 
 **Data availability:** The fixed input is included in this repository; no additional dataset is required.
 
+**How to download:** Open the included fixed file and click GitHub's **Download raw file** button (or choose **Raw**, then save the CSV). No external download is required.
+
 | File | Access |
 |---|---|
 | `registry_topics_2021_2025.csv` | [Included fixed dataset](data/raw/registry_topics_2021_2025.csv) · [Home Office original CSV](https://modern-slavery-statement-registry.service.gov.uk/download-data?dataKey=OrganisationsByRecommendedTopics) |

@@ -4,7 +4,7 @@
 
 | Local filename | Official source |
 |---|---|
-| `registry_topics_2021_2025.csv` | [Open/download](https://modern-slavery-statement-registry.service.gov.uk/download-data?dataKey=OrganisationsByRecommendedTopics) |
+| `registry_topics_2021_2025.csv` | [Save file / open](https://modern-slavery-statement-registry.service.gov.uk/download-data?dataKey=OrganisationsByRecommendedTopics) |
 
 **Publisher page:** [Source and documentation](https://modern-slavery-statement-registry.service.gov.uk/data-about-modern-slavery-statement-registry)
 
@@ -27,3 +27,7 @@ No download needed: use the fixed [registry_topics_2021_2025.csv](raw/registry_t
 The fixed file is included in the repository; use it to preserve comparable results.
 
 Open the file to confirm it contains the expected fields and scope rather than an error page. Record source/version, retrieval date, relevant field mapping and limitations in the analysis or accompanying documentation. Preserve original inputs; do not commit sensitive or restricted files. Use any suitable tool.
+
+## Download the included dataset
+
+Open [registry_topics_2021_2025.csv](raw/registry_topics_2021_2025.csv) and choose GitHub's **Download raw file** button. If the raw text opens, right-click and save it as the exact CSV filename. Use the fixed extract, not revised live data, for comparable submissions.

@@ -4,7 +4,7 @@
 
 | Local filename | Official source |
 |---|---|
-| `registry_topics_2021_2025.csv` | [Open/download](https://modern-slavery-statement-registry.service.gov.uk/download-data?dataKey=OrganisationsByRecommendedTopics) |
+| `registry_topics_2021_2025.csv` | [Save file / open](https://modern-slavery-statement-registry.service.gov.uk/download-data?dataKey=OrganisationsByRecommendedTopics) |
 
 **Publisher page:** [Source and documentation](https://modern-slavery-statement-registry.service.gov.uk/data-about-modern-slavery-statement-registry)
 
@@ -22,3 +22,6 @@ No download required; data/raw/registry_topics_2021_2025.csv is supplied (transc
 
 
 Publisher source page checked 31 December 2026. Direct URLs are published links or documented API queries; fixed data extracted and placed here. No representation of full binary verification is made. Fallback is for the same source/cohort, not interchangeable data.
+
+
+For browser previews or API responses, follow the [download and save-to-file instructions](DOWNLOAD_GUIDE.md).
