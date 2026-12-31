@@ -1,8 +1,5 @@
-# Success metrics
+# Successful project outcome
 
-- 5/5 questions have numerical and evidence-linked answers; if data prevents an answer, report the blocker explicitly.
-- 100% approved source files recorded, opened and mapped. Scope reconciles with documented exceptions.
-- D1–D6 delivered; exact summary/supporting table schemas and three specified charts.
-- Five validation tests executed plus at least five independent source checks; no material unresolved errors.
-- Business decision: Count how often each topic is in bottom two by declared count across 2021–2025 (dense rank; ties at bottom boundary included). Rank by number of bottom-two years, then largest latest-year gap to leader and topic name. Select two and propose one example document and one specific assurance question per topic.
-- Assigned Mettelo delivery repository, exact tag and commit SHA verified. No promised real-world improvements or fabricated KPI target.
+Assess relative disclosure patterns across five registry years and identify two topic areas that should receive stronger supplier evidence requests. The outcome is a practical assurance checklist, not a judgement about the legal compliance of individual organisations.
+
+Success means the three specified business deliverables are present and the [acceptance criteria](ACCEPTANCE_CRITERIA.md) are demonstrably met. The work should support a stakeholder decision backed by actual source evidence. No fictitious real-world impact, promised business improvement or arbitrary accuracy target is required.

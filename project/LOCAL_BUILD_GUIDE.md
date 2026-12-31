@@ -1,18 +1,13 @@
-# Local build guide
+# Working approach
 
-## Choose your workflow
+You may use any suitable analytical or reporting tools, including Excel, Power BI, Tableau, SQL, Python, R, Google Sheets, or a combination. A dashboard is not mandatory if an analytical report communicates the required evidence clearly. No specific language, software licence, dashboard layout or file format is prescribed. The submitted analytical work must be editable or reproducible with the chosen tools; a screenshot alone is not sufficient.
 
-- Excel: Data > Get Data > From Text/CSV, JSON or Workbook. For semicolon CSV set delimiter; for JSON expand list/record in Power Query. Save original data separately and add calculated columns/pivots on new sheets. LibreOffice works for CSV; use Python to flatten JSON if needed.
-- Python: install Python 3, then optionally `python -m pip install pandas openpyxl matplotlib`. Place your notebook/script in analysis/ and use relative paths. Export CSV with headers and without row index. No cloud credential needed.
-- SQL: import a clean CSV into a local engine (DuckDB/SQLite); retain import steps, SQL file and exported results.
+The [project brief](PROJECT_BRIEF.md) specifies the problem; the [data guide](../data/DOWNLOAD_GUIDE.md) identifies source files and access routes. Prepare the data at the scope and grain in the brief, document decisions and validate the critical measures against the source. Choose how to implement the analysis and communicate the results.
 
-## Exact project workflow
-1. Open included five-row CSV. Power Query: select registry_year, Unpivot Other Columns; rename attribute to topic and value to declared_count. Pivot by year for visual.
-2. For each year calculate max with MAXIFS or group, gap=max-count, relative_to_max=count/max. Add descending dense rank (ties equal) and ascending dense rank for bottom-two rule. Use previous year same topic for change.
-3. Count bottom-two years per topic, sort by rule; draft two questions that ask for actual supporting documents instead of a declaration.
+## Project-specific requirements
+1. Compare the six topic counts each year and identify relative gaps against the highest declared-count topic within the same year.
+2. Measure year-on-year count changes and relative rank or persistence of lower-count topics; show how priorities were selected across the five years, including ties.
+3. Identify two areas of persistent relative disclosure weakness. Do not sum topic counts as unique organisations or convert a gap to a legal compliance rate.
+4. Translate each priority into a specific supplier question, an example of documentary evidence required and a proposed review frequency or ownership arrangement.
 
-**Scope**: UK Home Office modern slavery statement registry, aggregate six recommended topic counts, registry years 2021–2025. Self-declarations, not audited compliance; no company-level judgement.
-
-**Illustrative calculation:** If maximum topic count is 1,000 and KPI topic count 700, gap=300 and relative benchmark=70%; this is not a compliance rate.
-
-**Output contract:** [analysis specification](ANALYSIS_SPECIFICATION.md) and [deliverables](DELIVERABLES.md). Export exact required CSVs, not just screenshots. Record excluded rows, preserve source and rerun workflow.
+Use the [deliverable requirements](DELIVERABLES.md) and [acceptance criteria](ACCEPTANCE_CRITERIA.md) to verify your work before submission. The repository folders and templates are optional organisational aids.

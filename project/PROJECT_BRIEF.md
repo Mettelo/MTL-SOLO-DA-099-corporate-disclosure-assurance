@@ -1,32 +1,20 @@
-# Project brief — Corporate Disclosure Assurance
+# Corporate Disclosure Assurance — Project brief
 
-## Commission and problem
-**Your role:** ESG · governance / compliance analyst. You are the solo analyst reporting to the **Responsible Sourcing Lead** in a simulated commission using authentic published data.
+**Project:** MTL-SOLO-DA-099 · **Stakeholder:** Responsible Sourcing Lead · **Role:** ESG / governance / compliance analyst
 
-A responsible sourcing lead is revising the supplier modern-slavery disclosure checklist. Public registry totals show how often organisations self-declare the six recommended topics, but they do not measure verified legal compliance. Identify the two persistent relative gaps and translate them into specific evidence requests rather than labelling companies as non-compliant.
+## Business context
+A procurement team is revising the modern-slavery disclosure questions it asks suppliers. Existing questions encourage self-declaration but do not tell the team which topics tend to receive relatively less disclosure attention. The public registry contains aggregate counts of organisations that say their statement addresses six recommended topics; it does not validate the quality of those statements or establish compliance.
 
-## Decision and outcome
-Count how often each topic is in bottom two by declared count across 2021–2025 (dense rank; ties at bottom boundary included). Rank by number of bottom-two years, then largest latest-year gap to leader and topic name. Select two and propose one example document and one specific assurance question per topic.
+## Assignment
+Assess relative disclosure patterns across five registry years and identify two topic areas that should receive stronger supplier evidence requests. The outcome is a practical assurance checklist, not a judgement about the legal compliance of individual organisations.
 
-## In scope
-UK Home Office modern slavery statement registry, aggregate six recommended topic counts, registry years 2021–2025. Self-declarations, not audited compliance; no company-level judgement.
+## Scope
+UK Home Office modern slavery statement registry, 2021–2025; six recommended topics: organisational structure/supply chains, policies, risk assessment, due diligence, training and effectiveness indicators (KPIs), as named in the source. Counts of organisations self-declaring individual topics; no record-level or common-denominator inference.
 
-Out of scope: work requiring team members, paid services or production infrastructure, unapproved data substitution, fabricated outcomes, and unsupported causal or individual-level conclusions. The dataset represents the specified published source, not a real engagement with its publisher.
+## Analytical requirements
+1. Compare the six topic counts each year and identify relative gaps against the highest declared-count topic within the same year.
+2. Measure year-on-year count changes and relative rank or persistence of lower-count topics; show how priorities were selected across the five years, including ties.
+3. Identify two areas of persistent relative disclosure weakness. Do not sum topic counts as unique organisations or convert a gap to a legal compliance rate.
+4. Translate each priority into a specific supplier question, an example of documentary evidence required and a proposed review frequency or ownership arrangement.
 
-## Required business questions
-Q1. Which topic counts are lowest each year?
-
-Q2. What are absolute gaps to the leading topic per year?
-
-Q3. Which topics changed in count since previous year?
-
-Q4. Which topics have most years in bottom two?
-
-Q5. Which two supplier checklist questions and evidence requests should be prioritised?
-
-## How to work
-1. Open included five-row CSV. Power Query: select registry_year, Unpivot Other Columns; rename attribute to topic and value to declared_count. Pivot by year for visual.
-2. For each year calculate max with MAXIFS or group, gap=max-count, relative_to_max=count/max. Add descending dense rank (ties equal) and ascending dense rank for bottom-two rule. Use previous year same topic for change.
-3. Count bottom-two years per topic, sort by rule; draft two questions that ask for actual supporting documents instead of a declaration.
-
-See [calculation and output specification](ANALYSIS_SPECIFICATION.md), [deliverables](DELIVERABLES.md), [acceptance criteria](ACCEPTANCE_CRITERIA.md) and [data download guide](../data/DOWNLOAD_GUIDE.md).
+See [data access](../data/DOWNLOAD_GUIDE.md), [deliverables](DELIVERABLES.md), [acceptance criteria](ACCEPTANCE_CRITERIA.md) and [submission guide](../submission/SUBMISSION_GUIDE.md).

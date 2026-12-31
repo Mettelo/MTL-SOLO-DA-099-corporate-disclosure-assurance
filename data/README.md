@@ -1,24 +1,5 @@
-# Data
+# Data access
 
-## Exact input files
+No download needed: use the fixed [registry_topics_2021_2025.csv](raw/registry_topics_2021_2025.csv). The source is an aggregate registry table, not a collection of individual statements. Required fields: registry_year, six recommended topic count fields, including supply_chains, policies, risk_assessment, due_diligence, training and kpis. The live registry may revise its figures; use the included extract for consistent review.
 
-| Local filename | Official source |
-|---|---|
-| `registry_topics_2021_2025.csv` | [Open/download](https://modern-slavery-statement-registry.service.gov.uk/download-data?dataKey=OrganisationsByRecommendedTopics) |
-
-**Publisher page:** [Source and documentation](https://modern-slavery-statement-registry.service.gov.uk/data-about-modern-slavery-statement-registry)
-
-**Fallback:** [Publisher or documented alternative](https://modern-slavery-statement-registry.service.gov.uk/download)
-
-**Expected size/scope:** Included five-row aggregate CSV; official CSV also available; no bulk statements needed.
-
-No download required; data/raw/registry_topics_2021_2025.csv is supplied (transcribed from registry table 31 Dec 2026). Alternatively click direct CSV or scroll to Organisations that have self-declared their statement covers the 6 recommended topics > Download data on organisations that have covered 6 recommended topics (CSV). Keep 2021–2025; page updates daily.
-
-**Required data fields:** registry_year,supply_chains,policies,risk_assessment,due_diligence,training,kpis (counts of organisations self-declaring topic).
-
-**Licence and attribution:** GOV.UK aggregate public sector information under OGL v3.0 unless otherwise stated; credit Home Office and record extraction date; no reproduction of third-party company statements. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-
-**Data readiness (31 December 2026):** READY — a fixed, real-source CSV is included.
-
-
-Never edit the original files. Process a separate copy in data/processed. Record actual download date, source revision, row counts, SHA-256 where possible and any transformations in [source manifest](source_manifest.csv).
+[Exact download guide](DOWNLOAD_GUIDE.md) · [Source register](SOURCE_REGISTER.md) · [Access verification](ACCESS_VERIFICATION.md). Data status is recorded separately. Source manifest and processed-data folders are optional working structures; provenance and actual input validation remain required.

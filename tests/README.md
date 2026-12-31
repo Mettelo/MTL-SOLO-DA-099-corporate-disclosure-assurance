@@ -1,15 +1,8 @@
-# Tests
+# Analytical validation
 
-Run structural check with `python scripts/check_inputs.py` from repo root. It is not a substitute for analytical validation. Perform and record:
+- The supplied five-year aggregate dataset produces 30 year-topic comparisons with the six topic categories consistently mapped.
+- Within-year gaps/ranks and year-on-year movements reconcile to counts; ties and missing values are explicitly treated.
+- Priorities are reproducibly linked to relative gap or persistence over time, not a single arbitrary statement; cross-topic counts are not interpreted as unique organisations.
+- The two checklist items specify assessable evidence and do not imply the registry verifies supplier compliance.
 
-T1 — Five years × six topics = 30 unique rows; all counts integer non-negative.
-
-T2 — Rank and max-gap correct within each year; relative benchmark ≤1.
-
-T3 — 2021 change blank; compare years only, not cross-topic sum.
-
-T4 — Reconcile five values to source fixed table; document live revisions.
-
-T5 — No count of missing firms or compliance rate, no named-company claims.
-
-Record five independent source spot checks and document any discrepancy before submission.
+Use checks appropriate to your tool; the optional input-check script confirms structural access only, not analytical correctness. Record sufficient representative checks, reconcile critical metrics and disclose unresolved issues.
