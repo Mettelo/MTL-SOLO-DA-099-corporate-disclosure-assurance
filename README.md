@@ -35,7 +35,7 @@ No download required; data/raw/registry_topics_2021_2025.csv is supplied (transc
 **Data readiness (31 December 2026):** READY — a fixed, real-source CSV is included.
 
 
-Read [download guide](data/DOWNLOAD_GUIDE.md) before importing. Start directly with the included CSV. Raw data goes in `data/raw/`. 
+Read [download guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md) before importing. Start directly with the included CSV. Raw data goes in `data/raw/`. 
 
 ## 3. Questions to answer
 
