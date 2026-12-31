@@ -1,6 +1,6 @@
 test_id,check,expected,actual,status,evidence,action
-T1,"Five years × six topics = 30 unique rows; all counts integer non-negative.","Pass","","NOT_RUN","",""
-T2,"Rank and max-gap correct within each year; relative benchmark ≤1.","Pass","","NOT_RUN","",""
-T3,"2021 change blank; compare years only, not cross-topic sum.","Pass","","NOT_RUN","",""
-T4,"Reconcile five values to source fixed table; document live revisions.","Pass","","NOT_RUN","",""
-T5,"No count of missing firms or compliance rate, no named-company claims.","Pass","","NOT_RUN","",""
+T1,"5 unique years ×6 known topics after unpivot = 30 rows, integer counts ≥0; preserve source labels/mapping.","5 unique years ×6 known topics after unpivot = 30 rows, integer counts ≥0; preserve source labels/mapping.","","NOT_RUN","",""
+T2,"Per-year max_count, gap and relative-to-max recompute; max=0 => ratio null; descending dense rank, ties declared.","Per-year max_count, gap and relative-to-max recompute; max=0 => ratio null; descending dense rank, ties declared.","","NOT_RUN","",""
+T3,"2021 prior/change blank; later changes match previous count for same topic; no cross-topic sum interpreted as organisations.","2021 prior/change blank; later changes match previous count for same topic; no cross-topic sum interpreted as organisations.","","NOT_RUN","",""
+T4,"Six persistence rows; bottom-two rule computed using rank ascending by count with dense ties (<=2); priority rank per stated tie-break.","Six persistence rows; bottom-two rule computed using rank ascending by count with dense ties (<=2); priority rank per stated tie-break.","","NOT_RUN","",""
+T5,"Five source values checked; 2 evidence questions and documents linked; no compliance rate, missing-firm inference or named-company judgement.","Five source values checked; 2 evidence questions and documents linked; no compliance rate, missing-firm inference or named-company judgement.","","NOT_RUN","",""

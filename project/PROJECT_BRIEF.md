@@ -1,30 +1,32 @@
 # Project brief — Corporate Disclosure Assurance
 
-Commissioner: Responsible Sourcing Lead. A corporate reporting team is designing a supplier disclosure checklist and needs evidence of which recommended modern-slavery reporting topics are least frequently self-declared in the public registry.
+## Commission and problem
+**Your role:** ESG · governance / compliance analyst. You are the solo analyst reporting to the **Responsible Sourcing Lead** in a simulated commission using authentic published data.
 
-## Decision
-Prioritise two topics for checklist strengthening and define evidence requests for each.
+A responsible sourcing lead is revising the supplier modern-slavery disclosure checklist. Public registry totals show how often organisations self-declare the six recommended topics, but they do not measure verified legal compliance. Identify the two persistent relative gaps and translate them into specific evidence requests rather than labelling companies as non-compliant.
 
-## Scope and boundaries
+## Decision and outcome
+Count how often each topic is in bottom two by declared count across 2021–2025 (dense rank; ties at bottom boundary included). Rank by number of bottom-two years, then largest latest-year gap to leader and topic name. Select two and propose one example document and one specific assurance question per topic.
+
+## In scope
 UK Home Office modern slavery statement registry, aggregate six recommended topic counts, registry years 2021–2025. Self-declarations, not audited compliance; no company-level judgement.
 
-## Requirements
-Q1 — Which topic consistently has lowest self-declared count?
+Out of scope: work requiring team members, paid services or production infrastructure, unapproved data substitution, fabricated outcomes, and unsupported causal or individual-level conclusions. The dataset represents the specified published source, not a real engagement with its publisher.
 
-Q2 — What is the gap to the leading topic per year?
+## Required business questions
+Q1. Which topic counts are lowest each year?
 
-Q3 — Which topic shows greatest count change?
+Q2. What are absolute gaps to the leading topic per year?
 
-Q4 — Which gaps persist across years?
+Q3. Which topics changed in count since previous year?
 
-Q5 — What specific evidence should suppliers be asked to provide?
+Q4. Which topics have most years in bottom two?
 
-## Required method
-1. Read fixed extract, verify five years and six topic columns; unpivot to 30 year-topic rows.
-2. For each year rank counts; compute gap = max topic count minus topic count and relative-to-max = topic/max topic count; label as benchmark, not compliance or coverage rate.
-3. Calculate count change from prior year; compare ranks and persistent gaps; note registry year and cohort variation.
-4. Do not divide by unique statements or total organisations from other tables: units/cohorts differ; no non-compliance inference.
-5. Propose two checklist priorities, sample evidence questions and an internal review cadence.
+Q5. Which two supplier checklist questions and evidence requests should be prioritised?
 
-## Acceptance
-See [criteria](ACCEPTANCE_CRITERIA.md) and [deliverables](DELIVERABLES.md).
+## How to work
+1. Open included five-row CSV. Power Query: select registry_year, Unpivot Other Columns; rename attribute to topic and value to declared_count. Pivot by year for visual.
+2. For each year calculate max with MAXIFS or group, gap=max-count, relative_to_max=count/max. Add descending dense rank (ties equal) and ascending dense rank for bottom-two rule. Use previous year same topic for change.
+3. Count bottom-two years per topic, sort by rule; draft two questions that ask for actual supporting documents instead of a declaration.
+
+See [calculation and output specification](ANALYSIS_SPECIFICATION.md), [deliverables](DELIVERABLES.md), [acceptance criteria](ACCEPTANCE_CRITERIA.md) and [data download guide](../data/DOWNLOAD_GUIDE.md).

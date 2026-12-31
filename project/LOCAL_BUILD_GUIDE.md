@@ -7,18 +7,12 @@
 - SQL: import a clean CSV into a local engine (DuckDB/SQLite); retain import steps, SQL file and exported results.
 
 ## Exact project workflow
-1. Read fixed extract, verify five years and six topic columns; unpivot to 30 year-topic rows.
-2. For each year rank counts; compute gap = max topic count minus topic count and relative-to-max = topic/max topic count; label as benchmark, not compliance or coverage rate.
-3. Calculate count change from prior year; compare ranks and persistent gaps; note registry year and cohort variation.
-4. Do not divide by unique statements or total organisations from other tables: units/cohorts differ; no non-compliance inference.
-5. Propose two checklist priorities, sample evidence questions and an internal review cadence.
+1. Open included five-row CSV. Power Query: select registry_year, Unpivot Other Columns; rename attribute to topic and value to declared_count. Pivot by year for visual.
+2. For each year calculate max with MAXIFS or group, gap=max-count, relative_to_max=count/max. Add descending dense rank (ties equal) and ascending dense rank for bottom-two rule. Use previous year same topic for change.
+3. Count bottom-two years per topic, sort by rule; draft two questions that ask for actual supporting documents instead of a declaration.
 
+**Scope**: UK Home Office modern slavery statement registry, aggregate six recommended topic counts, registry years 2021–2025. Self-declarations, not audited compliance; no company-level judgement.
 
+**Illustrative calculation:** If maximum topic count is 1,000 and KPI topic count 700, gap=300 and relative benchmark=70%; this is not a compliance rate.
 
-**Expected cleaned grain:** one registry year × topic after unpivot. **Columns:** `registry_year,topic,declared_count`. Save to `data/processed/clean_data.csv`.
-
-**Output columns:** `registry_year,topic,declared_count,max_topic_count,gap_to_max,relative_to_max,rank,prior_year_count,change_count`. Save to `outputs/summary.csv`.
-
-**Worked example — not source data:** If maximum topic count is 1,000 and KPI topic count 700, gap=300 and relative benchmark=70%; this is not a compliance rate.
-
-Use source documentation for definitions. Do not quietly drop rows: record exclusions and reasons. Avoid putting raw external data into your public repository unless redistribution is permitted.
+**Output contract:** [analysis specification](ANALYSIS_SPECIFICATION.md) and [deliverables](DELIVERABLES.md). Export exact required CSVs, not just screenshots. Record excluded rows, preserve source and rerun workflow.

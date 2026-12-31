@@ -2,17 +2,17 @@
 
 **Project:** MTL-SOLO-DA-099 · **Solo** · ESG · governance / compliance analyst · **Level:** beginner–intermediate · **Estimated effort:** 5–7 hours
 
-## 1. The case study
+## 1. The problem you will solve
+You are a solo analyst reporting to the **Responsible Sourcing Lead** in a simulated commission using real published data.
 
-You are the analyst commissioned by the **Responsible Sourcing Lead**. A corporate reporting team is designing a supplier disclosure checklist and needs evidence of which recommended modern-slavery reporting topics are least frequently self-declared in the public registry.
+A responsible sourcing lead is revising the supplier modern-slavery disclosure checklist. Public registry totals show how often organisations self-declare the six recommended topics, but they do not measure verified legal compliance. Identify the two persistent relative gaps and translate them into specific evidence requests rather than labelling companies as non-compliant.
 
-**Business decision:** Prioritise two topics for checklist strengthening and define evidence requests for each.
-
-This is a simulated business commission using real public data, not a claim of work commissioned by the data publisher. One participant owns all stages; no team, paid cloud service or advanced machine learning is required.
+**Decision and success outcome:** Count how often each topic is in bottom two by declared count across 2021–2025 (dense rank; ties at bottom boundary included). Rank by number of bottom-two years, then largest latest-year gap to leader and topic name. Select two and propose one example document and one specific assurance question per topic.
 
 **Scope:** UK Home Office modern slavery statement registry, aggregate six recommended topic counts, registry years 2021–2025. Self-declarations, not audited compliance; no company-level judgement.
 
-## 2. Get the data first
+## 2. Get your data before analysis
+
 
 ## Exact input files
 
@@ -35,72 +35,73 @@ No download required; data/raw/registry_topics_2021_2025.csv is supplied (transc
 **Data readiness (31 December 2026):** READY — a fixed, real-source CSV is included.
 
 
-Read [download guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md) before importing. Start directly with the included CSV. Raw data goes in `data/raw/`. 
 
-## 3. Questions to answer
 
-Q1 — Which topic consistently has lowest self-declared count?
+Follow [exact download and access guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md). Open approved files, inspect five source rows/cells, record provenance and source fields, then start analysis. Do not use an unapproved substitute. 
 
-Q2 — What is the gap to the leading topic per year?
+## 3. Business questions
+Q1. Which topic counts are lowest each year?
 
-Q3 — Which topic shows greatest count change?
+Q2. What are absolute gaps to the leading topic per year?
 
-Q4 — Which gaps persist across years?
+Q3. Which topics changed in count since previous year?
 
-Q5 — What specific evidence should suppliers be asked to provide?
+Q4. Which topics have most years in bottom two?
 
-## 4. How to complete the project
+Q5. Which two supplier checklist questions and evidence requests should be prioritised?
 
-1. Read fixed extract, verify five years and six topic columns; unpivot to 30 year-topic rows.
-2. For each year rank counts; compute gap = max topic count minus topic count and relative-to-max = topic/max topic count; label as benchmark, not compliance or coverage rate.
-3. Calculate count change from prior year; compare ranks and persistent gaps; note registry year and cohort variation.
-4. Do not divide by unique statements or total organisations from other tables: units/cohorts differ; no non-compliance inference.
-5. Propose two checklist priorities, sample evidence questions and an internal review cadence.
+## 4. How to complete it
+1. Open included five-row CSV. Power Query: select registry_year, Unpivot Other Columns; rename attribute to topic and value to declared_count. Pivot by year for visual.
+2. For each year calculate max with MAXIFS or group, gap=max-count, relative_to_max=count/max. Add descending dense rank (ties equal) and ascending dense rank for bottom-two rule. Use previous year same topic for change.
+3. Count bottom-two years per topic, sort by rule; draft two questions that ask for actual supporting documents instead of a declaration.
 
-**Illustrative calculation (fictional numbers):** If maximum topic count is 1,000 and KPI topic count 700, gap=300 and relative benchmark=70%; this is not a compliance rate.
+Illustrative example (fictional numbers): If maximum topic count is 1,000 and KPI topic count 700, gap=300 and relative benchmark=70%; this is not a compliance rate.
 
-Recommended tools: Excel/LibreOffice for small CSVs, Power Query for JSON and workbooks, or Python/pandas or SQL. Choose one reproducible workflow; Power BI is optional for visuals, not a requirement.
+Tools: Excel/Power Query, Python or SQL; one reproducible approach is sufficient. Power BI optional. [Detailed analysis/output specification](project/ANALYSIS_SPECIFICATION.md) and [local build guide](project/LOCAL_BUILD_GUIDE.md).
 
 ## 5. Deliverables
-
-| ID | Deliverable and exact submission location | Minimum acceptance |
+| ID | Required files | Specific acceptance evidence |
 |---|---|---|
-| D1 | `docs/01-discovery/analysis_plan.md` + completed `data/source_manifest.csv` | Decision, Q1–Q5, scope, source URLs, actual download date and version, row counts, exclusions and data limitations. |
-| D2 | `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql` plus import/run instructions; `data/processed/clean_data.csv` | Repeatable source-to-clean-to-output workflow; cleaned grain: one registry year × topic after unpivot; fields as specified below. |
-| D3 | `outputs/summary.csv` + `outputs/report.pdf` (or `report.md`) + editable analysis file | All Q1–Q5 answered with correct values, counts, denominators; three relevant visuals: Topic-year heatmap, ranked 2025 gap, topic trend. |
-| D4 | `docs/03-validation/test_results.csv` + `outputs/quality_log.csv` | T1–T5 passed or exception justified; at least five traced source checks; corrections/exclusions logged. |
-| D5 | `outputs/recommendations.md` | 2–3 decision-ready actions, each with evidence, owner, timeframe, follow-up KPI and limitation. |
-| D6 | `submission/FINAL_SUBMISSION.md` | Link to own repo/workspace; run instructions, file links, source credit and self-assessment; no raw restricted files. |
+| D1 | `docs/01-discovery/requirements.md`, `data/metadata/SOURCE_MANIFEST.md`, `data/source_manifest.csv` | Stakeholder, decision, Q1–Q5, scope/field mapping; filenames, source/version, retrieval date, size/hash, row counts, five source checks and licence/portal access. |
+| D2 | Editable `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql`; `data/processed/clean_data.csv`; `docs/02-implementation/method_log.md` | Reproducible from approved source, grain one registry year × topic after unpivot; all filters/formulas/exclusion logic documented. |
+| D3 | `outputs/summary.csv`, `outputs/topic_persistence.csv`, `outputs/supplier_checklist.csv`, `outputs/data_quality.csv`, `outputs/quality_log.csv`, `outputs/report.pdf` or `outputs/report.md` | Exactly specified headers/rows and all five questions answered quantitatively. Three required visuals (below) and source/period/units/denominators labelled. |
+| D4 | `docs/03-validation/test_results.csv`, `docs/03-validation/source_spot_checks.csv` | T1–T5 expected, actual, evidence, pass/fail/blocked and disposition; ≥5 independent checks, no unresolved material issue. |
+| D5 | `docs/04-handover/recommendation.md` | Apply stated prioritisation rule; actual value, comparator, linked evidence, owner, next step, due date or timeframe, follow-up metric and limitation for each proposed review. |
+| D6 | `submission/FINAL_SUBMISSION.md`, `CONTRIBUTIONS.md` | Assigned delivery repository under Mettelo, exact final commit SHA/tag, artifact links, source/AI disclosure and repeatability instructions. |
 
-Clean CSV columns: `registry_year,topic,declared_count`.
+### Exact CSV outputs
 
-Summary CSV columns: `registry_year,topic,declared_count,max_topic_count,gap_to_max,relative_to_max,rank,prior_year_count,change_count`.
+| Path | Columns in order | Grain/required coverage |
+|---|---|---|
+| `data/processed/clean_data.csv` | `registry_year,topic,declared_count` | one registry year × topic after unpivot |
+| `outputs/summary.csv` | `registry_year,topic,declared_count,max_topic_count,gap_to_max,relative_to_max,rank,prior_year_count,change_count` | 30 registry-year/topic observations |
+| `outputs/topic_persistence.csv` | `topic,bottom_two_years,latest_count,latest_max_count,latest_gap,latest_rank,priority_rank` | One row per six topics, rank rule recorded. |
+| `outputs/supplier_checklist.csv` | `priority_topic,question,evidence_requested,review_owner,review_frequency,limitation` | Two topic-linked requirements, no compliance finding. |
+| `outputs/data_quality.csv` | `check_id,input_count,retained_count,excluded_count,missing_count,reason,unit` | One row per meaningful filter or quality check; don't add overlapping counts. |
+| `outputs/quality_log.csv` | `check_id,issue,affected_rows,action,evidence` | One row per material issue or empty header if none. |
+| `docs/03-validation/source_spot_checks.csv` | `check_id,source_file,source_locator,metric,expected,actual,status,evidence` | At least five independent checks. |
 
-Quality log columns: `check_id,issue,affected_rows,action,evidence`.
+Use blank CSV cells for not available, not zero. Record units: percentages as proportions unless header says pct/pp; `*_pp` is percentage-point number, `*_pct` is percentage number. Do not round before calculation; display in suitable units, with rounding noted.
 
+### Decision pack
+- One-page decision summary, followed by methods, data quality and limitations (2–4 pages total or equivalent Markdown).
+- Chart 1: Six-topic declared-count trend by registry year.
+- Chart 2: 2025 gap to leading topic (count).
+- Chart 3: Bottom-two persistence by topic (years out of five).
+- Each conclusion links to a relevant table/chart and numerical result, with scope/denominator.
+- Provide editable source, not screenshot-only. Supporting tables must be exports of the analysis or traceable calculations.
 
-## 6. Acceptance and success
+## 6. Acceptance criteria
+- T1: 5 unique years ×6 known topics after unpivot = 30 rows, integer counts ≥0; preserve source labels/mapping.
+- T2: Per-year max_count, gap and relative-to-max recompute; max=0 => ratio null; descending dense rank, ties declared.
+- T3: 2021 prior/change blank; later changes match previous count for same topic; no cross-topic sum interpreted as organisations.
+- T4: Six persistence rows; bottom-two rule computed using rank ascending by count with dense ties (<=2); priority rank per stated tie-break.
+- T5: Five source values checked; 2 evidence questions and documents linked; no compliance rate, missing-firm inference or named-company judgement.
 
-T1 — Five years × six topics = 30 unique rows; all counts integer non-negative.
+Use [full acceptance criteria](project/ACCEPTANCE_CRITERIA.md), [assessment rubric](project/ASSESSMENT_RUBRIC.md) and validation log. Data ready, all D1–D6, correct checks, traceability and own Mettelo delivery repository are mandatory. Material errors block sign-off.
 
-T2 — Rank and max-gap correct within each year; relative benchmark ≤1.
+## 7. Submit your work
+Create/use your assigned **private repository under the Mettelo GitHub organisation** (recommended naming pattern `MTL-SOLO-DA-099-<github-username>`, unless assigned another name). Never commit your solution to this master challenge. Accept invitation, select owner Mettelo, upload authored files, commit and tag `v1.0-mettelo-submission`. If organisation permission is missing, request provisioning. Submit exact URL, tag and final SHA using the designated Mettelo submission channel. Full [submission guide](submission/SUBMISSION_GUIDE.md) and [final submission template](submission/FINAL_SUBMISSION.md).
 
-T3 — 2021 change blank; compare years only, not cross-topic sum.
-
-T4 — Reconcile five values to source fixed table; document live revisions.
-
-T5 — No count of missing firms or compliance rate, no named-company claims.
-
-Success means evidence is complete, traceable, repeatable and actionable. No target business improvement is assumed from historical data. Read [acceptance criteria](project/ACCEPTANCE_CRITERIA.md) and [assessment rubric](project/ASSESSMENT_RUBRIC.md).
-
-## 7. Where to work
-
-- [Getting started](project/GETTING_STARTED.md) and [local build](project/LOCAL_BUILD_GUIDE.md)
-- [Business context](project/BUSINESS_CONTEXT.md) and [project brief](project/PROJECT_BRIEF.md)
-- [Data sources](data/DATA_SOURCES.md), [download guide](data/DOWNLOAD_GUIDE.md), [source register](data/SOURCE_REGISTER.md)
-- [Deliverables](project/DELIVERABLES.md), [traceability](project/REQUIREMENTS_TRACEABILITY.md), [success metrics](project/SUCCESS_METRICS.md)
-- [Analysis](analysis/README.md), [outputs](outputs/README.md), [tests](tests/README.md)
-
-## 8. Submission
-
-Use your own authorised workspace/repository; preserve the original Mettelo brief. Complete [submission guide](submission/SUBMISSION_GUIDE.md) and [final submission](submission/FINAL_SUBMISSION.md). Do not share private data, raw restricted files or credentials. Credit Mettelo as the project brief and the original publisher as data source.
+## 8. Project navigation
+[Getting started](project/GETTING_STARTED.md) · [Project brief](project/PROJECT_BRIEF.md) · [Data download](data/DOWNLOAD_GUIDE.md) · [Analysis specification](project/ANALYSIS_SPECIFICATION.md) · [Deliverables](project/DELIVERABLES.md) · [Acceptance](project/ACCEPTANCE_CRITERIA.md) · [Submission](submission/SUBMISSION_GUIDE.md)
