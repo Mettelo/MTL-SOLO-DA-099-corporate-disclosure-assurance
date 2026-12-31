@@ -1,0 +1,2 @@
+filename,source_url,retrieved_date,source_version,bytes,row_count,sha256,licence,transformation,notes
+registry_topics_2021_2025.csv,https://modern-slavery-statement-registry.service.gov.uk/data-about-modern-slavery-statement-registry,2026-12-31,live snapshot,,5,,OGL v3.0,Transcribed five annual rows and normalised column names,Fixed extract from official public table; not original CSV
